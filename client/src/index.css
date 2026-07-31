@@ -76,6 +76,22 @@
   --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.623 0.214 259.815);
+  --font-heading: 'Geist';
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes slow-zoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.12); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
 }
 
 .dark {
@@ -158,6 +174,18 @@
   .flex {
     min-height: 0;
     min-width: 0;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-slow-zoom {
+    animation: slow-zoom 24s ease-in-out infinite alternate;
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
   }
 
   @media (min-width: 640px) {

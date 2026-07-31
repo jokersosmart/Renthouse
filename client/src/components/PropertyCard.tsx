@@ -1,0 +1,77 @@
+import React from 'react'
+import { motion } from 'framer-motion'
+import { Bath, BedDouble, MapPin, Ruler } from 'lucide-react'
+import { Property, formatPrice } from '../data/properties'
+
+type PropertyCardProps = {
+  property: Property
+  index?: number
+}
+
+export function PropertyCard({ property, index = 0 }: PropertyCardProps) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.5, delay: Math.min(index * 0.07, 0.35) }}
+      whileHover={{ scale: 1.03, y: -6 }}
+      className="group relative flex w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] backdrop-blur-xl transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/40 sm:w-[340px]"
+    >
+      <div className="relative h-56 overflow-hidden">
+        <img
+          src={property.image}
+          alt={property.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a2e] via-transparent to-transparent opacity-80" />
+        {property.tag && (
+          <span className="absolute left-4 top-4 rounded-full bg-[#e2b714] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#1a1a2e]">
+            {property.tag}
+          </span>
+        )}
+        <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">
+          {property.type}
+        </span>
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <p className="font-heading text-2xl font-semibold text-[#e2b714]">
+          {formatPrice(property.price)}
+          <span className="ml-1 text-sm font-normal text-white/50">/month</span>
+        </p>
+        <h3 className="mt-2 font-heading text-lg font-medium text-white">
+          {property.title}
+        </h3>
+        <p className="mt-1 flex items-center gap-1.5 text-sm text-white/55">
+          <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {property.location}
+        </p>
+
+        <ul className="mt-4 flex items-center gap-4 border-t border-white/10 pt-4 text-sm text-white/70">
+          <li className="flex items-center gap-1.5">
+            <BedDouble className="h-4 w-4 text-[#e2b714]" aria-hidden="true" />
+            {property.bedrooms} bd
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Bath className="h-4 w-4 text-[#e2b714]" aria-hidden="true" />
+            {property.bathrooms} ba
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Ruler className="h-4 w-4 text-[#e2b714]" aria-hidden="true" />
+            {property.area} ft²
+          </li>
+        </ul>
+
+        <button
+          type="button"
+          className="mt-5 w-full rounded-xl border border-[#e2b714]/40 bg-[#e2b714]/10 px-4 py-3 text-sm font-semibold text-[#e2b714] transition-colors duration-200 hover:bg-[#e2b714] hover:text-[#1a1a2e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2b714]"
+        >
+          View Details
+        </button>
+      </div>
+    </motion.article>
+  )
+}
+
