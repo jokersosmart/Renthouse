@@ -1,11 +1,12 @@
 import React, { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { properties } from '../data/properties'
+import { trpc } from '@/lib/trpc'
 import { PropertyCard } from './PropertyCard'
 
 export function FeaturedProperties() {
   const trackRef = useRef<HTMLDivElement>(null)
+  const { data: properties = [], isLoading } = trpc.properties.list.useQuery()
 
   const scrollBy = (direction: 1 | -1) => {
     const track = trackRef.current
@@ -59,9 +60,15 @@ export function FeaturedProperties() {
         ref={trackRef}
         className="mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:px-[max(1.5rem,calc((100%-80rem)/2+1.5rem))]"
       >
-        {properties.map((property, index) => (
-          <PropertyCard key={property.id} property={property} index={index} />
-        ))}
+        {isLoading ? (
+          Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="w-[300px] shrink-0 snap-start sm:w-[340px] h-[420px] rounded-3xl bg-white/5 animate-pulse" />
+          ))
+        ) : (
+          properties.map((property, index) => (
+            <PropertyCard key={property.id} property={property} index={index} />
+          ))
+        )}
       </div>
     </section>
   )

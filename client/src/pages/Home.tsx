@@ -6,6 +6,7 @@ import { Categories } from '@/components/Categories'
 import { Testimonials } from '@/components/Testimonials'
 import { CTASection } from '@/components/CTASection'
 import { Footer } from '@/components/Footer'
+import { Navbar } from '@/components/Navbar'
 
 export default function Home() {
   // The useAuth hook provides authentication state.
@@ -17,6 +18,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#1a1a2e]">
+      <Navbar />
       <main>
         <Hero />
         <FeaturedProperties />

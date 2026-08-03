@@ -1,16 +1,52 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import { Bath, BedDouble, MapPin, Ruler } from 'lucide-react'
-import { Property, formatPrice } from '../data/properties'
 import { useLocation } from 'wouter'
 
+// DB-backed property type (from tRPC response)
+type DBProperty = {
+  id: number
+  title: string
+  location: string
+  price: number
+  bedrooms: number
+  bathrooms: number
+  area: number
+  type: string
+  image?: string | null
+  tag?: string
+}
+
 type PropertyCardProps = {
-  property: Property
+  property: DBProperty
   index?: number
+}
+
+const formatPrice = (value: number): string =>
+  `NT$ ${value.toLocaleString('zh-TW')}`
+
+// Fallback placeholder images per type
+const TYPE_PLACEHOLDERS: Record<string, string> = {
+  Apartment: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80',
+  Studio: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80',
+  Loft: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80',
+  Penthouse: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80',
+}
+
+const TYPE_LABELS: Record<string, string> = {
+  Apartment: '公寓',
+  Studio: '套房',
+  Loft: '雅房',
+  Penthouse: '頂樓豪宅',
 }
 
 export function PropertyCard({ property, index = 0 }: PropertyCardProps) {
   const [, navigate] = useLocation()
+  // Use placeholder image if image is a video or missing
+  const isVideo = property.image?.endsWith('.mp4')
+  const imgSrc = (!property.image || isVideo)
+    ? (TYPE_PLACEHOLDERS[property.type] ?? TYPE_PLACEHOLDERS['Apartment'])
+    : property.image
 
   return (
     <motion.article
@@ -23,19 +59,19 @@ export function PropertyCard({ property, index = 0 }: PropertyCardProps) {
     >
       <div className="relative h-56 overflow-hidden">
         <img
-          src={property.image}
+          src={imgSrc}
           alt={property.title}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#1a1a2e] via-transparent to-transparent opacity-80" />
-        {property.tag && (
+        {(property as any).tag && (
           <span className="absolute left-4 top-4 rounded-full bg-[#e2b714] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#1a1a2e]">
-            {property.tag}
+            {(property as any).tag}
           </span>
         )}
         <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-md">
-          {property.type}
+          {TYPE_LABELS[property.type] ?? property.type}
         </span>
       </div>
 
@@ -75,7 +111,7 @@ export function PropertyCard({ property, index = 0 }: PropertyCardProps) {
         </button>
         <button
           type="button"
-          onClick={() => navigate(`/book/${property.id}`)}
+          onClick={() => navigate(`/booking/${property.id}`)}
           className="mt-2 w-full rounded-xl bg-[#e2b714] px-4 py-3 text-sm font-semibold text-[#1a1a2e] transition-transform duration-200 hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2b714]"
         >
           預約看房
