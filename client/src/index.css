@@ -76,7 +76,8 @@
   --sidebar-accent-foreground: oklch(0.141 0.005 285.823);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.623 0.214 259.815);
-  --font-heading: 'Geist';
+  --font-heading: 'ZCOOL XiaoWei', 'Noto Serif TC', serif;
+  --font-body: 'Noto Sans TC', 'Noto Serif TC', sans-serif;
 }
 
 @keyframes float {

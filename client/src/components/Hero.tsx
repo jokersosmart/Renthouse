@@ -3,21 +3,22 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { ChevronDown, MapPin, Search, Building2, Wallet } from 'lucide-react'
 
 const locations = [
-  'Any location',
-  'Marina District',
-  'Little Italy',
-  'East Village',
-  'North Park',
-  'Coronado',
+  '不限地區',
+  '台北市信義區',
+  '台北市大安區',
+  '台北市中山區',
+  '新竹市東區',
+  '台南市中西區',
+  '高雄市鹽埕區',
 ]
 const priceRanges = [
-  'Any price',
-  '$1,000 – $2,000',
-  '$2,000 – $3,500',
-  '$3,500 – $5,000',
-  '$5,000+',
+  '不限租金',
+  'NT$5,000 – NT$15,000',
+  'NT$15,000 – NT$30,000',
+  'NT$30,000 – NT$50,000',
+  'NT$50,000 以上',
 ]
-const propertyTypes = ['Any type', 'Apartment', 'Studio', 'Loft', 'Penthouse']
+const propertyTypes = ['不限類型', '公寓', '套房', '雅房', '透天厝', '頂樓加蓋']
 
 type FieldProps = {
   id: string
@@ -86,7 +87,7 @@ export function Hero() {
           playsInline
           className="h-full w-full animate-slow-zoom object-cover"
         >
-          <source src="https://dnznrvs05pmza.cloudfront.net/seedance_2/cgt-20260731235050-dslnp/A_cinematic_aerial_shot_slowly_pushing_forward_over_a_modern_residential_neighborhood_at_golden_hour.mp4?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZTg2ZTBhY2E5OGIyMmNkNCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc4NTY2MzQzNH0.5E5ou3x1Ofc2xnBK4a0YtYiL1dvjf8C5RWJehy1e3ws" type="video/mp4" />
+          <source src="/manus-storage/taipei-hero_0ac1aaa5.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a2e]/85 via-[#1a1a2e]/55 to-[#1a1a2e]" />
       </motion.div>
@@ -99,18 +100,18 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-6 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em] text-white/85 backdrop-blur-md"
+          className="mb-6 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-[0.2em] text-white/85 backdrop-blur-md"
         >
-          Rentals in 40+ neighborhoods
+          全台 40+ 行政區優質房源
         </motion.span>
 
         <motion.h1
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="font-heading text-5xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-7xl"
+          className="font-heading text-5xl font-semibold leading-[1.15] tracking-tight text-white sm:text-6xl md:text-7xl"
         >
-          Find Your <span className="text-[#e2b714]">Perfect</span> Home
+          找到你的<span className="text-[#e2b714]">理想</span>家園
         </motion.h1>
 
         <motion.p
@@ -119,8 +120,7 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="mt-5 max-w-xl text-base text-white/70 sm:text-lg"
         >
-          Verified listings, transparent pricing, and same-day tours — everything
-          you need to move in with confidence.
+          經過認證的房源、透明的租金定價、即日預約看房——讓你安心找到屬於自己的家。
         </motion.p>
 
         <motion.form
@@ -128,13 +128,13 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.3 }}
           onSubmit={(e) => e.preventDefault()}
-          aria-label="Search rental properties"
+          aria-label="搜尋租屋房源"
           className="mt-10 w-full max-w-4xl rounded-2xl border border-white/15 bg-white/10 p-2 shadow-2xl shadow-black/30 backdrop-blur-2xl"
         >
           <div className="flex flex-col divide-y divide-white/10 md:flex-row md:items-center md:divide-x md:divide-y-0">
             <Field
               id="search-location"
-              label="Location"
+              label="地區"
               icon={<MapPin className="h-5 w-5" />}
               options={locations}
               value={location}
@@ -142,7 +142,7 @@ export function Hero() {
             />
             <Field
               id="search-price"
-              label="Price range"
+              label="租金範圍"
               icon={<Wallet className="h-5 w-5" />}
               options={priceRanges}
               value={price}
@@ -150,7 +150,7 @@ export function Hero() {
             />
             <Field
               id="search-type"
-              label="Property type"
+              label="房屋類型"
               icon={<Building2 className="h-5 w-5" />}
               options={propertyTypes}
               value={type}
@@ -162,7 +162,7 @@ export function Hero() {
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#e2b714] px-6 py-3.5 text-sm font-semibold text-[#1a1a2e] transition-transform duration-200 hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <Search className="h-4 w-4" aria-hidden="true" />
-                Search
+                搜尋房源
               </button>
             </div>
           </div>
@@ -172,13 +172,12 @@ export function Hero() {
       <motion.a
         href="#featured"
         style={{ opacity }}
-        aria-label="Scroll to featured properties"
+        aria-label="往下滑查看精選房源"
         className="absolute inset-x-0 bottom-8 z-10 mx-auto flex w-fit animate-float flex-col items-center gap-1 text-white/60 hover:text-white"
       >
-        <span className="text-[11px] uppercase tracking-[0.25em]">Scroll</span>
+        <span className="text-[11px] tracking-[0.25em]">往下滑</span>
         <ChevronDown className="h-5 w-5" aria-hidden="true" />
       </motion.a>
     </section>
   )
 }
-

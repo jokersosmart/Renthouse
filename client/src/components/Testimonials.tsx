@@ -11,21 +11,21 @@ type Testimonial = {
 
 const testimonials: Testimonial[] = [
   {
-    name: 'Sarah Chen',
-    role: 'Marketing Manager',
-    content: 'Found my dream apartment in just 3 days. The process was seamless and transparent.',
+    name: '陳小美',
+    role: '行銷經理',
+    content: '三天內找到夢想中的公寓！預約看房流程非常順暢，房東回覆也很即時，真的很推薦！',
     rating: 5,
   },
   {
-    name: 'Marcus Johnson',
-    role: 'Software Engineer',
-    content: 'Best rental platform I\'ve used. Great listings and responsive support team.',
+    name: '林建宏',
+    role: '軟體工程師',
+    content: '從台中搬到台北，安居台灣讓整個過程毫無壓力。租金透明，沒有任何隱藏費用，非常放心。',
     rating: 5,
   },
   {
-    name: 'Emma Rodriguez',
-    role: 'Designer',
-    content: 'The virtual tours saved me so much time. Highly recommend HomeNest!',
+    name: '王雅婷',
+    role: '設計師',
+    content: '地區篩選功能超好用，第一次搜尋就找到離公司近又符合預算的好房子，強力推薦！',
     rating: 5,
   },
 ]
@@ -42,10 +42,10 @@ export function Testimonials() {
           className="max-w-2xl"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e2b714]">
-            Testimonials
+            租客心聲
           </p>
           <h2 className="mt-3 font-heading text-4xl font-semibold tracking-tight text-white md:text-5xl">
-            What our renters say
+            真實租客的真實評價
           </h2>
         </motion.div>
 
@@ -76,4 +76,3 @@ export function Testimonials() {
     </section>
   )
 }
-

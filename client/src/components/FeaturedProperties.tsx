@@ -24,14 +24,13 @@ export function FeaturedProperties() {
             transition={{ duration: 0.5 }}
           >
             <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e2b714]">
-              Featured
+              精選房源
             </p>
             <h2 className="mt-3 font-heading text-4xl font-semibold tracking-tight text-white md:text-5xl">
-              Homes moving fast this week
+              本週熱門房源
             </h2>
             <p className="mt-3 max-w-xl text-white/60">
-              Hand-picked rentals with verified photos, upfront fees, and tours
-              you can book in under a minute.
+              精心挑選的認證房源，透明費用，一分鐘即可預約看房。
             </p>
           </motion.div>
 
@@ -39,7 +38,7 @@ export function FeaturedProperties() {
             <button
               type="button"
               onClick={() => scrollBy(-1)}
-              aria-label="Previous properties"
+              aria-label="上一筆房源"
               className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white backdrop-blur-md transition-colors hover:border-[#e2b714] hover:text-[#e2b714]"
             >
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -47,7 +46,7 @@ export function FeaturedProperties() {
             <button
               type="button"
               onClick={() => scrollBy(1)}
-              aria-label="Next properties"
+              aria-label="下一筆房源"
               className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white backdrop-blur-md transition-colors hover:border-[#e2b714] hover:text-[#e2b714]"
             >
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -67,4 +66,3 @@ export function FeaturedProperties() {
     </section>
   )
 }
-

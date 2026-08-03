@@ -5,13 +5,16 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
-import "./index.css";
-
+import BookingPage from "./pages/BookingPage";
+import LandlordDashboard from "./pages/LandlordDashboard";
 
 function Router() {
+  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/booking/:propertyId"} component={BookingPage} />
+      <Route path={"/dashboard"} component={LandlordDashboard} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

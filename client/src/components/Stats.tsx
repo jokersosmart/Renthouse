@@ -4,10 +4,10 @@ import { motion, useInView } from 'framer-motion'
 type Stat = { value: number; suffix: string; label: string }
 
 const stats: Stat[] = [
-  { value: 500, suffix: '+', label: 'Properties listed' },
-  { value: 1000, suffix: '+', label: 'Happy tenants' },
-  { value: 40, suffix: '+', label: 'Neighborhoods' },
-  { value: 98, suffix: '%', label: 'Renewal rate' },
+  { value: 500, suffix: '+', label: '上架房源' },
+  { value: 1000, suffix: '+', label: '滿意租客' },
+  { value: 40, suffix: '+', label: '行政區域' },
+  { value: 98, suffix: '%', label: '續租率' },
 ]
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
@@ -32,7 +32,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
   return (
     <span ref={ref} className="tabular-nums">
-      {display.toLocaleString('en-US')}
+      {display.toLocaleString('zh-TW')}
       {suffix}
     </span>
   )
@@ -63,4 +63,3 @@ export function Stats() {
     </section>
   )
 }
-

@@ -2,6 +2,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { Bath, BedDouble, MapPin, Ruler } from 'lucide-react'
 import { Property, formatPrice } from '../data/properties'
+import { useLocation } from 'wouter'
 
 type PropertyCardProps = {
   property: Property
@@ -9,6 +10,8 @@ type PropertyCardProps = {
 }
 
 export function PropertyCard({ property, index = 0 }: PropertyCardProps) {
+  const [, navigate] = useLocation()
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 28 }}
@@ -39,7 +42,7 @@ export function PropertyCard({ property, index = 0 }: PropertyCardProps) {
       <div className="flex flex-1 flex-col p-5">
         <p className="font-heading text-2xl font-semibold text-[#e2b714]">
           {formatPrice(property.price)}
-          <span className="ml-1 text-sm font-normal text-white/50">/month</span>
+          <span className="ml-1 text-sm font-normal text-white/50">/月</span>
         </p>
         <h3 className="mt-2 font-heading text-lg font-medium text-white">
           {property.title}
@@ -52,15 +55,15 @@ export function PropertyCard({ property, index = 0 }: PropertyCardProps) {
         <ul className="mt-4 flex items-center gap-4 border-t border-white/10 pt-4 text-sm text-white/70">
           <li className="flex items-center gap-1.5">
             <BedDouble className="h-4 w-4 text-[#e2b714]" aria-hidden="true" />
-            {property.bedrooms} bd
+            {property.bedrooms} 房
           </li>
           <li className="flex items-center gap-1.5">
             <Bath className="h-4 w-4 text-[#e2b714]" aria-hidden="true" />
-            {property.bathrooms} ba
+            {property.bathrooms} 衛
           </li>
           <li className="flex items-center gap-1.5">
             <Ruler className="h-4 w-4 text-[#e2b714]" aria-hidden="true" />
-            {property.area} ft²
+            {property.area} 坪
           </li>
         </ul>
 
@@ -68,10 +71,16 @@ export function PropertyCard({ property, index = 0 }: PropertyCardProps) {
           type="button"
           className="mt-5 w-full rounded-xl border border-[#e2b714]/40 bg-[#e2b714]/10 px-4 py-3 text-sm font-semibold text-[#e2b714] transition-colors duration-200 hover:bg-[#e2b714] hover:text-[#1a1a2e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2b714]"
         >
-          View Details
+          查看詳情
+        </button>
+        <button
+          type="button"
+          onClick={() => navigate(`/book/${property.id}`)}
+          className="mt-2 w-full rounded-xl bg-[#e2b714] px-4 py-3 text-sm font-semibold text-[#1a1a2e] transition-transform duration-200 hover:scale-[1.02] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2b714]"
+        >
+          預約看房
         </button>
       </div>
     </motion.article>
   )
 }
-

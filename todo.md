@@ -1,0 +1,22 @@
+# 安居台灣 - 租屋動態網站 TODO
+
+- [x] 首頁 Hero 區塊（影片背景、搜尋表單）
+- [x] 房源卡片元件（PropertyCard）
+- [x] 精選房源輪播（FeaturedProperties）
+- [x] 統計數字動畫（Stats）
+- [x] 房屋類型分類（Categories）
+- [x] 客戶評價（Testimonials）
+- [x] CTA 區塊（CTASection）
+- [x] 頁腳（Footer）
+- [x] 升級到 web-db-user（後端 + 資料庫 + 用戶認證）
+- [x] 資料庫 schema（properties、bookings 表）
+- [x] 後端 tRPC API（預約 CRUD、狀態管理）
+- [x] 租客預約介面（BookingPage）
+- [x] 房東管理面板（LandlordDashboard）
+- [x] 台灣在地化（中文文案、台幣、坪數、台灣地名）
+- [x] 中文行書字體（ZCOOL XiaoWei + Noto Serif TC）
+- [x] Runway 台北信義區空拍影片整合
+- [x] Runway 大安區套房影片整合
+- [x] Runway 台南透天厝影片整合
+- [ ] 種子資料（初始房源資料）
+- [ ] 導航列（Navbar）添加登入/房東面板入口

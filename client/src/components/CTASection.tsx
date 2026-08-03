@@ -13,7 +13,7 @@ export function CTASection() {
           transition={{ duration: 0.5 }}
           className="font-heading text-4xl font-semibold tracking-tight text-white md:text-5xl"
         >
-          Have a property to list?
+          有房子想出租？
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -22,7 +22,7 @@ export function CTASection() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="mt-4 text-lg text-white/70"
         >
-          Join thousands of landlords earning more with HomeNest
+          加入千位房東，用安居台灣輕鬆管理出租
         </motion.p>
         <motion.button
           initial={{ opacity: 0, y: 20 }}
@@ -32,11 +32,10 @@ export function CTASection() {
           type="button"
           className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#e2b714] px-8 py-4 text-lg font-semibold text-[#1a1a2e] transition-transform duration-200 hover:scale-105"
         >
-          List Your Property
+          立即刊登房源
           <ArrowRight className="h-5 w-5" />
         </motion.button>
       </div>
     </section>
   )
 }
-

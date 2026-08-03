@@ -12,30 +12,30 @@ type Category = {
 
 const categories: Category[] = [
   {
-    name: 'Apartment',
+    name: '公寓',
     count: 218,
-    description: 'Full-service buildings with amenities',
+    description: '黃金地段，設備齊全',
     icon: <Building2 className="h-7 w-7" />,
     gradient: 'from-[#2b2b52] to-[#1a1a2e]',
   },
   {
-    name: 'Studio',
+    name: '套房',
     count: 134,
-    description: 'Efficient layouts in central blocks',
+    description: '獨立衛浴，生活便利',
     icon: <Building className="h-7 w-7" />,
     gradient: 'from-[#3a3a63] to-[#1a1a2e]',
   },
   {
-    name: 'Loft',
+    name: '雅房',
     count: 87,
-    description: 'Open plans with high ceilings',
+    description: '分租雅房，經濟實惠',
     icon: <Warehouse className="h-7 w-7" />,
     gradient: 'from-[#4a3f2a] to-[#1a1a2e]',
   },
   {
-    name: 'Penthouse',
+    name: '透天厝',
     count: 42,
-    description: 'Top-floor homes with skyline views',
+    description: '獨棟透天，寬敞舒適',
     icon: <Crown className="h-7 w-7" />,
     gradient: 'from-[#6b5518] to-[#1a1a2e]',
   },
@@ -53,10 +53,10 @@ export function Categories() {
           className="max-w-2xl"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a8850f]">
-            Browse by type
+            依類型瀏覽
           </p>
           <h2 className="mt-3 font-heading text-4xl font-semibold tracking-tight text-[#1a1a2e] md:text-5xl">
-            Every kind of place to call home
+            各種類型，總有一款適合你
           </h2>
         </motion.div>
 
@@ -81,7 +81,7 @@ export function Categories() {
               </h3>
               <p className="mt-2 text-sm text-white/60">{category.description}</p>
               <p className="mt-6 text-sm font-medium text-[#e2b714]">
-                {category.count} listings
+                {category.count} 筆房源
               </p>
             </motion.button>
           ))}
@@ -90,4 +90,3 @@ export function Categories() {
     </section>
   )
 }
-
