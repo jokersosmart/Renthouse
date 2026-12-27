@@ -5,6 +5,7 @@ import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { startLogin } from "@/const";
 import { toast } from "sonner";
+import { getNextViewingDates } from "@shared/viewingCalendar";
 import {
   Calendar,
   Clock,
@@ -24,14 +25,6 @@ const TIME_SLOTS = [
   "09:00", "10:00", "11:00",
   "13:00", "14:00", "15:00", "16:00", "17:00",
 ];
-
-function getNext14Days() {
-  return Array.from({ length: 14 }, (_, i) => {
-    const d = new Date();
-    d.setDate(d.getDate() + i + 1);
-    return d.toISOString().split("T")[0];
-  });
-}
 
 export default function BookingPage() {
   const params = useParams<{ propertyId: string }>();
@@ -55,23 +48,29 @@ export default function BookingPage() {
   );
 
   const dateInput = useMemo(() => ({ propertyId, date: selectedDate }), [propertyId, selectedDate]);
-  const { data: bookedSlots = [] } = trpc.bookings.bookedSlots.useQuery(
+  const availability = trpc.bookings.bookedSlots.useQuery(
     dateInput,
     { enabled: !!selectedDate && propertyId > 0 }
   );
 
+  const bookedSlots = availability.data ?? [];
+  const availabilityReady = availability.isSuccess && !availability.isFetching && !availability.isError;
   const createBooking = trpc.bookings.create.useMutation({
     onSuccess: () => setSubmitted(true),
     onError: (err) => toast.error(err.message),
   });
 
-  const days = getNext14Days();
+  const days = getNextViewingDates();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!isAuthenticated) { startLogin(); return; }
     if (!selectedDate || !selectedSlot) {
       toast.error("請選擇看房日期和時間");
+      return;
+    }
+    if (!days.includes(selectedDate) || !availabilityReady || bookedSlots.includes(selectedSlot)) {
+      toast.error("目前無法確認該時段，請重新選擇");
       return;
     }
     createBooking.mutate({
@@ -171,7 +170,7 @@ export default function BookingPage() {
               </label>
               <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
                 {days.map((d) => {
-                  const dt = new Date(d + "T12:00:00");
+                  const dt = new Date(d + "T00:00:00.000Z");
                   return (
                     <button
                       key={d}
@@ -183,8 +182,8 @@ export default function BookingPage() {
                           : "border-white/15 text-white/70 hover:border-[#e2b714]/60"
                       }`}
                     >
-                      <span>{dt.toLocaleDateString("zh-TW", { weekday: "short" })}</span>
-                      <span className="font-semibold">{dt.getDate()}</span>
+                      <span>{dt.toLocaleDateString("zh-TW", { weekday: "short", timeZone: "UTC" })}</span>
+                      <span className="font-semibold">{dt.getUTCDate()}</span>
                     </button>
                   );
                 })}
@@ -203,6 +202,10 @@ export default function BookingPage() {
                   <label className="mb-2 flex items-center gap-2 text-sm font-medium text-white/80">
                     <Clock className="h-4 w-4 text-[#e2b714]" /> 選擇時間
                   </label>
+                  <p className="mb-2 text-xs text-white/70" role="status">
+                    {availability.isError ? "無法取得時段，請重試。" : !availabilityReady ? "正在確認時段…" : "僅顯示已核准的占用時段；可選不代表已保留，仍須房東確認。"}
+                  </p>
+                  {availability.isError && <button type="button" className="mb-2 text-sm underline" onClick={() => { void availability.refetch(); }}>重試</button>}
                   <div className="grid grid-cols-4 gap-2">
                     {TIME_SLOTS.map((slot) => {
                       const taken = bookedSlots.includes(slot);
@@ -210,7 +213,7 @@ export default function BookingPage() {
                         <button
                           key={slot}
                           type="button"
-                          disabled={taken}
+                          disabled={taken || !availabilityReady}
                           onClick={() => setSelectedSlot(slot)}
                           className={`rounded-lg border py-2 text-sm transition-colors ${
                             taken
@@ -275,7 +278,7 @@ export default function BookingPage() {
 
             <button
               type="submit"
-              disabled={createBooking.isPending}
+              disabled={createBooking.isPending || (!!selectedDate && (!availabilityReady || bookedSlots.includes(selectedSlot)))}
               className="w-full rounded-xl bg-[#e2b714] py-3.5 font-semibold text-[#1a1a2e] transition-transform hover:scale-[1.02] disabled:opacity-60"
             >
               {createBooking.isPending ? "提交中…" : isAuthenticated ? "送出預約申請" : "登入後預約"}
