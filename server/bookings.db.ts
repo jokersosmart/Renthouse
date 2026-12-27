@@ -1,6 +1,7 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, gte, lt } from "drizzle-orm";
 import { bookings, InsertBooking, properties } from "../drizzle/schema";
 import { getDb } from "./db";
+import { viewingDateRange } from "../shared/viewingCalendar";
 
 export async function createBooking(data: InsertBooking) {
   const db = await getDb();
@@ -67,19 +68,20 @@ export async function getBookingById(id: number) {
 }
 
 export async function getBookedSlots(propertyId: number, dateStr: string) {
+  const { start, end } = viewingDateRange(dateStr);
   const db = await getDb();
   if (!db) throw new Error("Database not available");
-  const start = new Date(dateStr + "T00:00:00.000Z");
-  const end = new Date(dateStr + "T23:59:59.999Z");
   const rows = await db
     .select({ timeSlot: bookings.timeSlot })
     .from(bookings)
     .where(
       and(
         eq(bookings.propertyId, propertyId),
-        eq(bookings.status, "approved")
+        eq(bookings.status, "approved"),
+        gte(bookings.visitDate, start),
+        lt(bookings.visitDate, end)
       )
     );
-  return rows.map((r) => r.timeSlot);
+  return Array.from(new Set(rows.map((r) => r.timeSlot)));
 }
 
